@@ -1,3 +1,5 @@
+using dotnet_business_api.Data;
+using Microsoft.EntityFrameworkCore;
 // 1. Configure Serilog
 using dotnet_business_api.Middleware;
 using Serilog;
@@ -16,6 +18,11 @@ builder.Host.UseSerilog();
 // Add services to the container.
 
 builder.Services.AddControllers();
+
+// 3. Register PostgreSQL Database (EF Core + Npgsql)
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(connectionString));
 
 // 2. Register Swagger / OpenAPI generator
 builder.Services.AddEndpointsApiExplorer();
