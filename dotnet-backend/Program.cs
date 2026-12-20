@@ -1,4 +1,6 @@
 using dotnet_business_api.Data;
+using dotnet_business_api.Services;
+using dotnet_business_api.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 // 1. Configure Serilog
 using dotnet_business_api.Middleware;
@@ -23,6 +25,10 @@ builder.Services.AddControllers();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString));
+
+// Register Business Services (SOLID: Dependency Inversion)
+builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
+
 
 // 2. Register Swagger / OpenAPI generator
 builder.Services.AddEndpointsApiExplorer();
