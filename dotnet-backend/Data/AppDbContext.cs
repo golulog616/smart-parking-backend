@@ -1,4 +1,5 @@
-﻿using dotnet_business_api.Models.Core;
+﻿using dotnet_business_api.Models.Business;
+using dotnet_business_api.Models.Core;
 using Microsoft.EntityFrameworkCore;
 
 namespace dotnet_business_api.Data
@@ -14,5 +15,7 @@ namespace dotnet_business_api.Data
         public DbSet<ParkingSlot> ParkingSlots { get; set; }
         public DbSet<Booking> Bookings { get; set; }
         public DbSet<Payment> Payments { get; set; }
+
+        public DbSet<PricingRule> PricingRules { get; set; }
     }
 }
