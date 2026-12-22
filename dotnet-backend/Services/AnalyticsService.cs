@@ -30,7 +30,7 @@ public class AnalyticsService : IAnalyticsService
         var totalBookings = await _context.Bookings.CountAsync();
 
         var totalRevenue = await _context.Payments
-            .Where(p => p.Status == "SUCCESS")
+            .Where(p => p.Status == "PAID")
             .SumAsync(p => (decimal?)p.Amount) ?? 0m;//for non nullable decimal
 
         var occupancyRate = totalSlots > 0

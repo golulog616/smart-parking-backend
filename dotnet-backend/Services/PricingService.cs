@@ -94,7 +94,7 @@ public class PricingService : IPricingService
     {
         return await _context.PricingRules
             .OrderByDescending(r => r.IsActive)
-            .ThenBy(r => r.Id)
+            .ThenBy(r => r.PricingRuleId)
             .ToListAsync();
     }
 

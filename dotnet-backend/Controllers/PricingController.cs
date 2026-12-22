@@ -46,7 +46,7 @@ public class PricingController : ControllerBase
     {
         _logger.LogInformation("API Hit: POST /api/pricing/rules ({Code})", request.Code);
         var created = await _pricingService.CreateRuleAsync(request);
-        return CreatedAtAction(nameof(GetAllRules), new { id = created.Id }, created);
+        return CreatedAtAction(nameof(GetAllRules), new { id = created.PricingRuleId }, created);
     }
 
     // 4. POST /api/pricing/overstay (Called by Sameer's Spring Boot at exit)

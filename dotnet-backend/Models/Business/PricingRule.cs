@@ -7,8 +7,8 @@ namespace dotnet_business_api.Models.Business;
 public class PricingRule
 {
     [Key]
-    [Column("id")]
-    public long Id { get; set; }
+    [Column("pricing_rule_id")]
+    public long PricingRuleId { get; set; }
 
     [Column("code")]
     public string Code { get; set; } = string.Empty; // e.g. "PR-1"
