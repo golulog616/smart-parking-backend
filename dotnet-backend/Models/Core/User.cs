@@ -10,6 +10,9 @@ public class User
     [Column("user_id")]
     public long UserId { get; set; }
 
+    [Column("code")]
+    public string Code { get; set; } = string.Empty; // e.g. "USR-1"
+
     [Column("full_name")]
     public string FullName { get; set; } = string.Empty;
 
@@ -18,6 +21,9 @@ public class User
 
     [Column("phone")]
     public string? Phone { get; set; }
+
+    [Column("password_hash")]
+    public string PasswordHash { get; set; } = string.Empty;
 
     [Column("role")]
     public string Role { get; set; } = "CUSTOMER";

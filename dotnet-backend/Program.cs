@@ -28,6 +28,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Register Business Services (SOLID: Dependency Inversion)
 builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
+builder.Services.AddScoped<IPricingService, PricingService>();
+builder.Services.AddScoped<IPaymentService, PaymentService>();
 
 
 // 2. Register Swagger / OpenAPI generator
