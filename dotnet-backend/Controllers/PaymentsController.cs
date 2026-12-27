@@ -4,6 +4,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace dotnet_business_api.Controllers;
 
+/// <summary>
+/// Exposes REST APIs for sandbox payment initiation, gateway verification, direct checkout, and receipt history.
+/// </summary>
+
 [ApiController]
 [Route("api/payments")]
 public class PaymentsController : ControllerBase

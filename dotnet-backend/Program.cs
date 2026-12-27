@@ -12,6 +12,12 @@ Log.Logger = new LoggerConfiguration()
     .WriteTo.File("logs/parking-api-.txt", rollingInterval: RollingInterval.Day)
     .CreateLogger();
 
+/// <summary>
+/// Composition Root & Middleware Pipeline:
+/// Configures Serilog structured file logging, EF Core Npgsql, SOLID Dependency Injection (Scoped interfaces),
+/// Swagger OpenAPI, CORS, and Global Exception Handling Middleware.
+/// </summary>
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Use Serilog as the primary logger
@@ -31,7 +37,6 @@ builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
 builder.Services.AddScoped<IPricingService, PricingService>();
 builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<IMembershipRewardService, MembershipRewardService>();
-
 
 
 // 2. Register Swagger / OpenAPI generator

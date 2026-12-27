@@ -5,6 +5,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace dotnet_business_api.Services;
 
+/// <summary>
+/// Admin Business Intelligence Service: Computes real-time revenue, occupancy rates, popular locations,
+/// and 2W/4W distribution using async EF Core LINQ projections and O(1) HashSet lookups.
+/// </summary>
+
 public class AnalyticsService : IAnalyticsService
 {
     private readonly AppDbContext _context;

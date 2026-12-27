@@ -4,6 +4,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace dotnet_business_api.Data
 {
+
+    /// <summary>
+    /// EF Core Unit-of-Work & Repository Context for Neon Serverless PostgreSQL (smart_parking_db).
+    /// Maps shared core entities alongside dynamic pricing, payment, membership, and EV business tables.
+    /// </summary>
+
     public class AppDbContext: DbContext
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)

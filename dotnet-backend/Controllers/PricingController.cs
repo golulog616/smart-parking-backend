@@ -3,6 +3,9 @@ using dotnet_business_api.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace dotnet_business_api.Controllers;
+/// <summary>
+/// Exposes REST APIs for dynamic parking price estimation, admin pricing rules, and gate-exit overstay calculation.
+/// </summary>
 
 [ApiController]
 [Route("api/pricing")]

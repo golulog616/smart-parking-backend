@@ -6,6 +6,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace dotnet_business_api.Services;
 
+/// <summary>
+/// Sandbox Payment Gateway & Receipt Service:
+/// Executes atomic ACID database transactions (BeginTransactionAsync) to synchronize Payment, Booking, and Slot states.
+/// </summary>
+
 public class PaymentService : IPaymentService
 {
     private readonly AppDbContext _context;

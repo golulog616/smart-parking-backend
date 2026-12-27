@@ -3,6 +3,11 @@ using System.Text.Json;
 
 namespace dotnet_business_api.Middleware;
 
+/// <summary>
+/// Global Exception Handling Middleware (Chain of Responsibility Pattern):
+/// Catches all unhandled API exceptions, logs structured stack traces to Serilog, and returns safe JSON responses.
+/// </summary>
+
 public class ExceptionMiddleware
 {
     private readonly RequestDelegate _next;
