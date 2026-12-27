@@ -9,13 +9,18 @@ namespace dotnet_business_api.Data
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
         }
-
+        //Core Tables
         public DbSet<User> Users { get; set; }
         public DbSet<ParkingLocation> ParkingLocations { get; set; }
         public DbSet<ParkingSlot> ParkingSlots { get; set; }
         public DbSet<Booking> Bookings { get; set; }
         public DbSet<Payment> Payments { get; set; }
 
+        //Business Module Tables
         public DbSet<PricingRule> PricingRules { get; set; }
-    }
+        public DbSet<MembershipPlan> Memberships { get; set; }
+        public DbSet<UserMembership> UserMemberships { get; set; }
+        public DbSet<RewardTransaction> Rewards { get; set; }
+    
+}
 }
