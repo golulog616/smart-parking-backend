@@ -3,6 +3,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace dotnet_business_api.Controllers;
 
+/// <summary>
+/// Exposes read-only REST endpoints for the React Admin Dashboard analytics cards and charts.
+/// </summary>
+
 [ApiController]
 [Route("api/analytics")]
 public class AnalyticsController : ControllerBase

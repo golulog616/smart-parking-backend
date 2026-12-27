@@ -6,6 +6,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace dotnet_business_api.Services;
 
+/// <summary>
+/// Database-Driven Dynamic Pricing & Overstay Engine (Strategy Pattern):
+/// Calculates IST peak/weekend multipliers, high-occupancy surges, and proportional per-minute overstay charges.
+/// </summary>
+
+
 public class PricingService : IPricingService
 {
     private readonly AppDbContext _context;
