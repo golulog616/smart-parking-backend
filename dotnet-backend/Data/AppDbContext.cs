@@ -27,6 +27,8 @@ namespace dotnet_business_api.Data
         public DbSet<MembershipPlan> Memberships { get; set; }
         public DbSet<UserMembership> UserMemberships { get; set; }
         public DbSet<RewardTransaction> Rewards { get; set; }
-    
-}
+        public DbSet<EvChargingStation> EvChargingStations { get; set; }
+        public DbSet<EvReservation> EvReservations { get; set; }
+
+    }
 }
