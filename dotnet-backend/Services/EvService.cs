@@ -127,5 +127,35 @@ public class EvService : IEvService
         alertMessage
         );
     }
+    public async Task<List<EvReservationResponseDto>> GetUserReservationHistoryAsync(long userId)
+    {
+        _logger.LogInformation("Fetching EV charging history for UserId={UserId}", userId);
+
+        var query = from r in _context.EvReservations
+                    join s in _context.EvChargingStations on r.StationId equals s.StationId
+                    where r.UserId == userId
+                    orderby r.CreatedAt descending
+                    select new EvReservationResponseDto(
+                        r.EvReservationId,
+                        r.UserId,
+                        s.StationId,
+                        s.Code,
+                        r.VehicleNo,
+                        r.StartTime,
+                        r.EndTime,
+                        r.KwhConsumed,
+                        r.IdleMinutes,
+                        r.EnergyCharge,
+                        r.IdleFeeCharge,
+                        r.TotalAmount,
+                        r.Status,
+                        r.IdleMinutes > 0
+                            ? $"Idle fee: ₹{r.IdleFeeCharge} ({r.IdleMinutes} mins)"
+                            : null
+                    );
+
+        return await query.ToListAsync();
+    }
+
 }
 

@@ -10,5 +10,7 @@ public interface IEvService
     Task<List<EvStationDto>> GetAllStationsAsync(long? locationId = null);
     Task<EvReservationResponseDto> ReserveStationAsync(ReserveEvStationRequestDto request);
     Task<EvReservationResponseDto> CompleteSessionAsync(long reservationId, CompleteEvSessionRequestDto request);
+    Task<List<EvReservationResponseDto>> GetUserReservationHistoryAsync(long userId);
+
 }
 
